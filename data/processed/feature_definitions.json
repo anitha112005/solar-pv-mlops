@@ -1,0 +1,61 @@
+{
+  "derived_features": [
+    "effective_irradiance",
+    "thermal_stress",
+    "weather_obstruction",
+    "capacity_irradiance",
+    "inverter_adjusted_capacity",
+    "soiling_shading_interaction"
+  ],
+  "descriptions": {
+    "effective_irradiance": "Forecast irradiance attenuated by cloud and shading fractions.",
+    "thermal_stress": "Module temperature above 25 C, clipped at zero.",
+    "weather_obstruction": "Cloud-cover fraction multiplied by shading fraction.",
+    "capacity_irradiance": "Available capacity multiplied by irradiance and scaled by 1100.",
+    "inverter_adjusted_capacity": "Available capacity weighted by inverter efficiency.",
+    "soiling_shading_interaction": "Soiling index multiplied by shading percentage and scaled by 100."
+  },
+  "candidate_feature_sets": {
+    "base": [
+      "forecast_irradiance",
+      "cloud_cover",
+      "module_temperature",
+      "soiling_index",
+      "inverter_efficiency",
+      "available_capacity",
+      "shading_fraction",
+      "rain_expected"
+    ],
+    "physical_effects": [
+      "forecast_irradiance",
+      "cloud_cover",
+      "module_temperature",
+      "soiling_index",
+      "inverter_efficiency",
+      "available_capacity",
+      "shading_fraction",
+      "rain_expected",
+      "effective_irradiance",
+      "thermal_stress",
+      "weather_obstruction"
+    ],
+    "full_engineered": [
+      "forecast_irradiance",
+      "cloud_cover",
+      "module_temperature",
+      "soiling_index",
+      "inverter_efficiency",
+      "available_capacity",
+      "shading_fraction",
+      "rain_expected",
+      "effective_irradiance",
+      "thermal_stress",
+      "weather_obstruction",
+      "capacity_irradiance",
+      "inverter_adjusted_capacity",
+      "soiling_shading_interaction"
+    ]
+  },
+  "target_excluded": true,
+  "record_id_excluded_from_features": true
+}

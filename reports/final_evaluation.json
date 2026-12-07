@@ -1,0 +1,55 @@
+{
+  "model_name": "SolarPVBestModel",
+  "model_version": 3,
+  "model_uri": "models:/SolarPVBestModel/3",
+  "run_id": "4a0b42bab2ba4a1d8aaaedb90d5f200f",
+  "feature_set": "full_engineered",
+  "feature_columns": [
+    "forecast_irradiance",
+    "cloud_cover",
+    "module_temperature",
+    "soiling_index",
+    "inverter_efficiency",
+    "available_capacity",
+    "shading_fraction",
+    "rain_expected",
+    "effective_irradiance",
+    "thermal_stress",
+    "weather_obstruction",
+    "capacity_irradiance",
+    "inverter_adjusted_capacity",
+    "soiling_shading_interaction"
+  ],
+  "algorithm": "gradient_boosting",
+  "candidate": "gb_default",
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.1,
+    "max_depth": 3
+  },
+  "selection_metric": "pooled validation RMSE",
+  "pooled_validation_metrics": {
+    "rmse": 19.42433430122075,
+    "mae": 14.450778619472825,
+    "r2": 0.9599371636032498
+  },
+  "locked_test_metrics": {
+    "v1": {
+      "rmse": 18.464880251249024,
+      "mae": 13.118667226574814,
+      "r2": 0.9607945025813225
+    },
+    "v2": {
+      "rmse": 14.778645116912617,
+      "mae": 11.461809310667405,
+      "r2": 0.9679004359597128
+    },
+    "pooled": {
+      "rmse": 17.323509622067323,
+      "mae": 12.56638125460568,
+      "r2": 0.9633336152017524
+    }
+  },
+  "frozen": true,
+  "test_evaluated_after_model_selection": true
+}

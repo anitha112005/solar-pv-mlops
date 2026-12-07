@@ -1,0 +1,1 @@
+"""Deterministic, reusable solar PV feature engineering."""

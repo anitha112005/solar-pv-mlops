@@ -1,0 +1,42 @@
+name: Solar PV MLOps CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-train-test:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Generate datasets
+        run: python -m src.data_generation.generate_datasets
+
+      - name: Create deterministic splits
+        run: python -m src.preprocessing.split_data
+
+      - name: Materialize reusable features
+        run: python -m src.feature_store.materialize
+
+      - name: Train, compare, and register model
+        run: python -m src.training.train
+
+      - name: Run valid/invalid API, data, feature, and CLI tests
+        run: python -m pytest -q
+
+      - name: Verify installed dependencies
+        run: python -m pip check

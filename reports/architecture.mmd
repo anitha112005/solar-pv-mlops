@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph Data[Data and feature pipeline]
+        G[Seeded dataset generator] --> R[(V1 and V2 CSVs)]
+        R --> S[Independent 60/20/20 splits]
+        S --> F[Shared feature engineering]
+        F --> FS[(Local feature store)]
+    end
+
+    subgraph Training[Training and governance]
+        S --> T[Train-only preprocessing and candidate models]
+        T --> V[Validation RMSE selection]
+        V --> M[(MLflow experiment and model registry)]
+        V --> L[Locked test evaluation]
+    end
+
+    subgraph Serving[Inference and delivery]
+        M --> API[FastAPI predict and health]
+        F --> API
+        M --> CLI[predict.py CSV inference]
+        CI[GitHub Actions] --> G
+        CI --> T
+        CI --> Q[API and pipeline tests]
+        API --> U[Requests demo client]
+    end

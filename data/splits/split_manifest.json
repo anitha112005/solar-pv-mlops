@@ -1,0 +1,61 @@
+{
+  "seed": 21,
+  "fractions": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "datasets": {
+    "v1": {
+      "total_rows": 800,
+      "partitions": {
+        "train": {
+          "rows": 480,
+          "path": "data\\splits\\v1_train.csv"
+        },
+        "validation": {
+          "rows": 160,
+          "path": "data\\splits\\v1_validation.csv"
+        },
+        "test": {
+          "rows": 160,
+          "path": "data\\splits\\v1_test.csv"
+        }
+      }
+    },
+    "v2": {
+      "total_rows": 400,
+      "partitions": {
+        "train": {
+          "rows": 240,
+          "path": "data\\splits\\v2_train.csv"
+        },
+        "validation": {
+          "rows": 80,
+          "path": "data\\splits\\v2_validation.csv"
+        },
+        "test": {
+          "rows": 80,
+          "path": "data\\splits\\v2_test.csv"
+        }
+      }
+    },
+    "pooled": {
+      "total_rows": 1200,
+      "partitions": {
+        "train": {
+          "rows": 720,
+          "path": "data\\splits\\pooled_train.csv"
+        },
+        "validation": {
+          "rows": 240,
+          "path": "data\\splits\\pooled_validation.csv"
+        },
+        "test": {
+          "rows": 240,
+          "path": "data\\splits\\pooled_test.csv"
+        }
+      }
+    }
+  }
+}

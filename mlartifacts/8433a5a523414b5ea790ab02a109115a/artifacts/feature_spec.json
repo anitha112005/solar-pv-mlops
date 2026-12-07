@@ -1,0 +1,18 @@
+{
+  "feature_columns": [
+    "forecast_irradiance",
+    "cloud_cover",
+    "module_temperature",
+    "soiling_index",
+    "inverter_efficiency",
+    "available_capacity",
+    "shading_fraction",
+    "rain_expected",
+    "effective_irradiance",
+    "thermal_stress",
+    "weather_obstruction",
+    "capacity_irradiance",
+    "inverter_adjusted_capacity",
+    "soiling_shading_interaction"
+  ]
+}

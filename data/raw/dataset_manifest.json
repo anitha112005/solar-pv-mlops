@@ -1,0 +1,42 @@
+{
+  "v1": {
+    "rows": 800,
+    "seed": 42,
+    "regime": "normal",
+    "path": "data\\raw\\solar_pv_v1.csv",
+    "columns": [
+      "record_id",
+      "forecast_irradiance",
+      "cloud_cover",
+      "module_temperature",
+      "soiling_index",
+      "inverter_efficiency",
+      "available_capacity",
+      "shading_fraction",
+      "rain_expected",
+      "solar_output_kw"
+    ],
+    "rain_probability": 0.5,
+    "noise_distribution": "Normal(0, 9^2), independently sampled per row"
+  },
+  "v2": {
+    "rows": 400,
+    "seed": 43,
+    "regime": "changed_conditions",
+    "path": "data\\raw\\solar_pv_v2.csv",
+    "columns": [
+      "record_id",
+      "forecast_irradiance",
+      "cloud_cover",
+      "module_temperature",
+      "soiling_index",
+      "inverter_efficiency",
+      "available_capacity",
+      "shading_fraction",
+      "rain_expected",
+      "solar_output_kw"
+    ],
+    "rain_probability": 0.5,
+    "noise_distribution": "Normal(0, 9^2), independently sampled per row"
+  }
+}
